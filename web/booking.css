@@ -1,0 +1,24 @@
+.slip-page{max-width:1460px;margin:0 auto;overflow-wrap:anywhere}
+.slip-page>.text-btn{width:fit-content}
+.slip-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+.slip-grid .card{padding:clamp(20px,2.2vw,30px)}
+.slip-grid .slip{background:var(--glass);position:relative;border-top:6px solid var(--blue);gap:21px;border-radius:14px 14px 4px 4px;filter:drop-shadow(0 4px 3px #22251108);padding-bottom:38px;mask:radial-gradient(9px at 50% 100%,transparent 6px,black 6.8px) center bottom / 21px 100% repeat-x}
+.slip-top{justify-content:space-between;padding-bottom:16px;border-bottom:1px dashed #bec4c8;flex-wrap:wrap}
+.slip-top b,.payment-state{color:var(--teal);font-weight:800}
+.slip-top small{font-size:.75rem;letter-spacing:.04em}
+.slip h1{font-size:clamp(1.75rem,3vw,2.38rem);margin-bottom:6px}
+.slip-total{border-block:1px dashed #b7bfc5;justify-content:space-between;padding:15px 0;flex-wrap:wrap}
+.slip-total strong{font-size:2rem;color:var(--blue);letter-spacing:-.04em}
+.slip-total p{color:var(--muted);font-weight:650;font-size:.93rem}
+.contact-line,.slip-actions{justify-content:space-between;flex-wrap:wrap}
+.slip-actions .btn{flex:auto}
+.payment-state{display:flex;align-items:center;gap:8px;background:#e9f8f4;border-radius:10px;padding:12px}
+.payment-state.PENDING{color:#835113;background:#fff5db}.payment-state.DISPUTED{color:#982512;background:#fff1ea}
+.history-line{padding-left:18px;border-left:2px solid #d9e4fd}
+.feedback{border-top:1px solid var(--line);padding-top:16px;line-height:1.6}
+.feedback b{color:#90501d}
+.star-line{display:flex;color:#e66012}
+.star-line label{position:relative;width:48px;height:46px;cursor:pointer;display:grid;place-items:center}
+.star-line input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.star-line input:focus-visible+svg{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:760px){.slip-grid{grid-template-columns:1fr;gap:16px}.slip-top small{font-size:.68rem}.slip-grid .card{padding-inline:16px}}

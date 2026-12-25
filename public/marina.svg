@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2=".1" y2="1">
+   <stop stop-color="#88d9f4"/><stop offset=".45" stop-color="#fff2cf"/><stop offset=".66" stop-color="#ffb076"/>
+  </linearGradient>
+  <linearGradient id="water" x2=".1" y2="1">
+   <stop stop-color="#48d7d7"/><stop offset="1" stop-color="#085ee6"/>
+  </linearGradient>
+  <linearGradient id="sun" x2="0" y2="1">
+   <stop stop-color="#ff5b1d"/><stop offset="1" stop-color="#ff9937"/>
+  </linearGradient>
+  <path id="wave" d="M0 0q38 -8 76 0t76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0 76 0"/>
+  <path id="gull" d="M0 2q17 -6 28 8 7 -18 32 -20 -23 5 -30 28Q18 3 0 2"/>
+  <path id="leaf" d="M0 0Q90 -105 206 -12L164 -23l-19 -16 9 13 -37 -5 -13 -13 4 13 -25 2 -8 -10 3 11Q38 -19 0 0"/>
+  <g id="palm">
+   <path d="M-36 440Q43 170 0 0Q59 170 0 440Z"/>
+   <use href="#leaf" transform="rotate(19)"/><use href="#leaf" transform="rotate(-17) scale(.85)"/>
+   <use href="#leaf" transform="rotate(57) scale(.82)"/><use href="#leaf" transform="rotate(-56) scale(.67)"/>
+   <use href="#leaf" transform="scale(-.94 .94) rotate(34)"/><use href="#leaf" transform="scale(-.85 .85) rotate(-8)"/>
+   <use href="#leaf" transform="scale(-.8 .95) rotate(-40)"/><use href="#leaf" transform="scale(-.66 .75) rotate(68)"/>
+  </g>
+  <g id="boat">
+   <path fill="#fff9df" d="M0 0v-112L-60 0Z"/><path fill="#ff6533" d="M5 -91V0h41Z"/>
+   <path fill="#062b54" d="M-73 5H61L45 20h-97Z"/>
+  </g>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1600v940H0z"/>
+ <circle cx="1310" cy="465" r="177" fill="url(#sun)"/>
+ <g fill="#fff9e8" opacity=".82">
+  <path d="M-10 360h455l-87 -7q-8 -30 -64 -17 -29 -66 -98 -22 -4 -98 -147 -53L-10 250Z"/>
+  <path d="M1160 230h450V130q-131 -24 -155 58 -70 -15 -90 19 -58 -2 -78 17Z"/>
+  <path d="M1340 476h270v-55q-70 -17 -91 28 -60 -9 -75 18Z"/>
+ </g>
+ <g fill="#043663">
+  <use href="#gull" x="1090" y="324"/><use href="#gull" transform="translate(1160 268) scale(.6)"/><use href="#gull" transform="translate(1190 326) scale(.7)"/>
+  <use href="#gull" transform="translate(387 236) scale(.75)"/><use href="#gull" transform="translate(447 204) scale(.54)"/>
+ </g>
+ <path fill="url(#water)" d="M0 574h1600V940H0Z"/>
+ <path fill="#fff8c3" d="M1173 575h282l-70 9h-150m-41 10h228l-58 7h-134m25 12h137l-105 7m-55 13h121l-47 7m-12 11h110l-78 8"/>
+ <g stroke="#fff5d9" opacity=".65" fill="none" stroke-width="3">
+  <use href="#wave" y="605"/><use href="#wave" y="662" x="-29"/><use href="#wave" y="747"/><use href="#wave" y="836" x="-64"/>
+ </g>
+ <use href="#boat" transform="translate(1160 678) scale(.86)"/><use href="#boat" transform="translate(1440 600) scale(.4)"/>
+ <path fill="#174b80" d="M0 572l84 -37 70 19 60 -15 80 24 155 6 90 37L0 627Z"/>
+ <g transform="translate(322 325)">
+  <path fill="#07284a" d="M-25 10V-6L-5 -19 0 -50 5 -18 25 -6V15Z"/>
+  <path fill="#ffebaa" d="M-19 0H19V22H-19Z"/>
+  <path fill="#ff5528" d="M-23 30H23L42 272H-42Z"/>
+  <path fill="#fff6dc" d="M-26 75H26L30 124H-30ZM-34 176H34L38 224H-38Z"/>
+  <path fill="#081e52" opacity=".24" d="M-23 30H0V272H-42Z"/>
+  <path fill="#032444" d="M-36 20H36V32H-36ZM-4 84H4V104H-4ZM-5 191H5V212H-5Z"/>
+ </g>
+ <path fill="#003768" d="M0 584Q245 530 496 627T990 722L0 751Z"/>
+ <path fill="#ffb76a" d="M0 656Q160 561 513 668C807 803 91 800 1344 940H0Z"/>
+ <path fill="#ff7232" d="M0 690Q250 609 470 681T1068 940H0Z"/>
+ <g fill="#093b56"><use href="#palm" transform="translate(144 251) rotate(13) scale(.96)"/><use href="#palm" transform="translate(1515 510) rotate(-12) scale(.85)"/></g>
+ <path fill="#083786" d="M0 714Q113 681 362 818T865 915Q1200 807 1600 798V940H0Z"/>
+ <g fill="#041d35"><use href="#palm" transform="translate(14 442) rotate(-6) scale(1.16)"/><use href="#palm" transform="translate(1620 585) rotate(24) scale(.99)"/>
+ <path d="M0 763q126 21 154 85 84 -16 117 60l186 32H0ZM1600 727q-130 25 -184 139 -64 -20 -99 35l-142 39h425Z"/></g>
+ <path filter="url(#paper)" opacity=".18" d="M0 0h1600v940H0Z"/>
+</svg>
