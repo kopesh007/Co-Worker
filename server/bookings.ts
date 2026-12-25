@@ -1,7 +1,7 @@
 import type { ClientSession } from 'mongodb'
-import { bookingStatus, type Booking, type Review, type Role } from '../shared/model'
-import { type Actor, type Store, type Reservation, digest, duplicate, id, Problem, required } from './db'
-import { checkVersion, listing, lockSchedule, scheduleFilter, privateText, timedTerms } from './shifts'
+import { bookingStatus, type Booking, type Review, type Role } from '../shared/model.js'
+import { type Actor, type Store, type Reservation, digest, duplicate, id, Problem, required } from './db.js'
+import { checkVersion, listing, lockSchedule, scheduleFilter, privateText, timedTerms } from './shifts.js'
 
 const stamp = (action: string, by: Role, at: Date) => ({action,by,at:at.toISOString()})
 

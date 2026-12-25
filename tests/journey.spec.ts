@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test'
 import {MongoClient} from 'mongodb'
-import {tables} from '../api/db'
+import {tables} from '../server/db.js'
 import {type Booking} from '../shared/model'
 import {brand} from '../shared/brand'
 import {mkdir} from 'node:fs/promises'

@@ -4,7 +4,7 @@
 
 A mobile-first local shift marketplace for Chennai shops and workers. A shop owner posts one paid opening, the first eligible worker request holds it for review, and the owner accepts to confirm and share contact details. Workers can withdraw while a request is pending; once accepted, only the owner can cancel before the start time. Cash and UPI payments happen directly between the owner and worker — and once the owner marks paid and the worker confirms receipt, the booking closes as completed immediately, even before the scheduled end time.
 
-[Screenshots](#screenshots) · [Start locally](#start-locally) · [Connect MongoDB Atlas](#connect-mongodb-atlas) · [Try the demo](#try-the-demo) · [How it works](#how-it-works) · [Verify](#verify)
+[Screenshots](#screenshots) · [Start locally](#start-locally) · [MongoDB Atlas](#connect-mongodb-atlas) · [Deploy to Vercel](#deploy-to-vercel) · [How it works](#how-it-works) · [Verify](#verify)
 
 ![Coworker welcome page featuring the Chennai textile-shop screenprint illustration and worker/owner entry actions](doc/captures/welcome.png)
 
@@ -75,7 +75,20 @@ API_PORT=4174
 
 Keep credentials strictly inside `.env` or your host’s secret manager — never commit `.env` or paste credentials into source code.
 
-> **Important:** By design in [api/db.ts](api/db.ts), demo mode (auto-seeding, quick-login demo shortcuts, demo clock controls, and `npm run db:reset`) only runs on loopback `shiftnear_demo` databases. When connected to Atlas, `isLocalDemo` is `false`: create real owner and worker accounts through `/join/owner` and `/join/worker`. Allow your machine or deployment IP in Atlas Network Access.
+> **Important:** By design in [server/db.ts](server/db.ts), demo mode (auto-seeding, quick-login demo shortcuts, demo clock controls, and `npm run db:reset`) only runs on loopback `shiftnear_demo` databases. When connected to Atlas, `isLocalDemo` is `false`: create real owner and worker accounts through `/join/owner` and `/join/worker`. Allow your machine or deployment IP in Atlas Network Access.
+
+## Deploy to Vercel
+
+The repository includes a single Vercel serverless entrypoint at [api/index.ts](api/index.ts), backend modules under [server](server), and routing/security configuration in [vercel.json](vercel.json).
+
+1. Import `kopesh007/Co-Worker` in Vercel with **Root Directory** `./`, **Application Preset** `Vite`, Build Command `npm run build`, and Output Directory `dist`.
+2. Choose an available **Project Name** for your `*.vercel.app` subdomain (e.g. `coworker-chennai`).
+3. Add these **Environment Variables** for **Production**:
+   - `MONGODB_URI` — your MongoDB Atlas replica-set URI ending in `/coworker`
+   - `NODE_ENV` — `production`
+   - `DEMO_MODE` — `false`
+4. In MongoDB Atlas **Network Access**, allow `0.0.0.0/0` (required for Vercel Hobby dynamic outbound IPs) and use a strong database password restricted to the `coworker` database.
+5. Deploy and verify `/api/health`, account signup (`/join/owner` and `/join/worker`), and page refreshes on nested routes. On Vercel serverless, `/api/events` closes cleanly so the client uses focus refresh and 30-second polling instead of holding open change streams.
 
 ## Booking lifecycle and payment rules
 
@@ -154,7 +167,9 @@ Physical GPS hardware, phone calls, external calendar imports, real payment tran
 | Path | What to look for |
 | --- | --- |
 | [shared](shared) | Brand config (`brand.ts`), Zod schemas, Chennai area centres, pay calculation, and `bookingStatus()`. |
-| [api](api) | Express server (`http.ts`), replica setup and indexes (`db.ts`), shifts and `$geoNear` search (`shifts.ts`), transactions and `reconcileSettled()` (`bookings.ts`), local launcher (`dev.ts`), seed, admin CLI, and integration tests. |
+| [api](api) | Single Vercel serverless handler (`index.ts`) wrapping the Express app with cached MongoDB connections. |
+| [server](server) | Express server (`http.ts`), replica setup and indexes (`db.ts`), local embedded replica (`local-replica.ts`), shifts and `$geoNear` search (`shifts.ts`), transactions and `reconcileSettled()` (`bookings.ts`), local launcher (`dev.ts`), seed, admin CLI, and integration tests. |
+| [vercel.json](vercel.json) | Routes `/api/*` to the serverless function, SPA routes to `/index.html`, and baseline security headers. |
 | [web](web) | Shell, routing, sheets, liquid motion, auth, profiles, booking slip, frosted-glass design system (`polish.css`), and lazy-loaded [worker](web/worker) and [owner](web/owner) workspaces. |
 | [public](public) | Preserved Chennai textile-shop hero (`chennai.webp`), Marina sign-in vector (`marina.svg`), and brand mark (`mark.svg`). |
 | [tests](tests) | Isolated Playwright E2E suite covering entry, worker, owner, and full two-worker journeys. |

@@ -1,6 +1,6 @@
 import { createServer } from 'node:net'
-import { brand } from '../shared/brand'
-import { loadEnv } from './db'
+import { brand } from '../shared/brand.js'
+import { loadEnv } from './db.js'
 
 loadEnv()
 const host = '127.0.0.1'
@@ -68,7 +68,7 @@ async function start() {
     throw error
   }
   try {
-    await import('./index')
+    await import('./index.js')
     if (process.exitCode) return await web.close()
     process.once('SIGINT', () => { void web.close() })
     web.printUrls()

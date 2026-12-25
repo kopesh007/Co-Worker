@@ -1,8 +1,7 @@
-import { existsSync, mkdirSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync } from 'node:fs'
 import { randomBytes, createHash } from 'node:crypto'
 import { MongoClient, type ClientSession, type Db } from 'mongodb'
-import type { Booking, Notice, Point, Profile, Review, Role, Shift, User } from '../shared/model'
+import type { Booking, Notice, Point, Profile, Review, Role, Shift, User } from '../shared/model.js'
 
 export const id = () => randomBytes(12).toString('hex')
 export const digest = (value: string) => createHash('sha256').update(value).digest('hex')
@@ -105,21 +104,3 @@ export const localUri = 'mongodb://127.0.0.1:27117/shiftnear_demo?replicaSet=rs0
 export const isLocalDemo = (uri: string) =>
   process.env.NODE_ENV !== 'production' && process.env.DEMO_MODE !== 'false' &&
   /^mongodb:\/\/(?:127\.0\.0\.1|localhost):\d+\/shiftnear_demo(?:\?|$)/.test(uri)
-
-export async function launchReplica(persistent = false) {
-  const { MongoMemoryReplSet } = await import('mongodb-memory-server-core')
-  const dbPath = resolve('.data/db')
-  if (persistent) mkdirSync(dbPath, {recursive:true})
-  const replica = await MongoMemoryReplSet.create({
-    binary: {version: process.env.MONGOMS_VERSION || '7.0.24'},
-    replSet: { name:'rs0', count:1, storageEngine:'wiredTiger', ip:'127.0.0.1', args:['--oplogSize','128'] },
-    instanceOpts: [persistent ? { dbPath, port:27117 } : {}]
-  })
-  // The helper may allocate another port if 27117 is busy. Never connect to
-  // an unknown listener at the original address, especially for demo seeding.
-  if (persistent && replica.servers[0].instanceInfo?.port !== 27117) {
-    await replica.stop({doCleanup:false,force:false})
-    throw new Error('Local database port 27117 is busy. Stop the existing app or configure MONGODB_URI.')
-  }
-  return replica
-}

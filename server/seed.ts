@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs'
-import { areas, day, iso, type Profile, type ShiftInput, type Role } from '../shared/model'
-import { type Store, type Post, type Reservation, id, duplicate } from './db'
-import { listing, timedTerms } from './shifts'
+import { areas, day, iso, type Profile, type ShiftInput, type Role } from '../shared/model.js'
+import { type Store, type Post, type Reservation, id, duplicate } from './db.js'
+import { listing, timedTerms } from './shifts.js'
 
 const at = (name:string) => areas.find(a=>a.name===name)!.point
 const workerProfile:Profile = {

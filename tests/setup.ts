@@ -1,9 +1,10 @@
 import express from 'express'
 import {resolve} from 'node:path'
 import {MongoClient} from 'mongodb'
-import {launchReplica,prepare,store} from '../api/db'
-import {server} from '../api/http'
-import {seed} from '../api/seed'
+import {prepare,store} from '../server/db.js'
+import {launchReplica} from '../server/local-replica.js'
+import {server} from '../server/http.js'
+import {seed} from '../server/seed.js'
 
 export default async function setup(){
  const replica=await launchReplica()

@@ -1,5 +1,5 @@
-import {loadEnv} from './db'
-import {day,type Session} from '../shared/model'
+import {loadEnv} from './db.js'
+import {day,type Session} from '../shared/model.js'
 
 loadEnv()
 const option=process.argv[2]

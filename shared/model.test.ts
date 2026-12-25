@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {areas,bookingStatus,calculate,day,iso,registerSchema,reviewSchema,searchSchema,shiftSchema,type ShiftInput} from './model'
-import {nearbySort} from '../api/shifts'
+import {nearbySort} from '../server/shifts.js'
 import {suggestedStart,amountInPaise,checkTime,draftFrom} from '../web/owner/draft'
 import {filterParams,readFilters,searchBody} from '../web/worker/filters'
 

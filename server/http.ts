@@ -8,10 +8,10 @@ import { z } from 'zod'
 import {
   acceptSchema, loginSchema, profileSchema, registerSchema, reviewSchema, searchSchema, shiftSchema,
   type Role, type Session, type User
-} from '../shared/model'
-import { id, digest, duplicate, Problem, required, type Store } from './db'
-import { detail, listing, mark, publish, revise, saved, search } from './shifts'
-import { accept, stats, transition, visibleBooking } from './bookings'
+} from '../shared/model.js'
+import { id, digest, duplicate, Problem, required, type Store } from './db.js'
+import { detail, listing, mark, publish, revise, saved, search } from './shifts.js'
+import { accept, stats, transition, visibleBooking } from './bookings.js'
 
 const requestKey = z.string().regex(/^[a-zA-Z0-9_.:-]{8,128}$/)
 const version = z.number().int().positive()
@@ -78,9 +78,10 @@ function events(store:Store) {
   }}
 }
 
-export function server(store:Store) {
+export function server(store:Store, options: {realtime?:boolean} = {}) {
   const app = express()
-  const stream = events(store)
+  const realtime = options.realtime !== false
+  const stream = realtime ? events(store) : null
   const api = express.Router()
   const production = process.env.NODE_ENV==='production'
   const cookie = production ? '__Host-shift-session' : 'shift-session'
@@ -89,6 +90,7 @@ export function server(store:Store) {
     message:{code:'RATE_LIMITED'}
   })
   app.disable('x-powered-by')
+  app.set('trust proxy', 1)
   app.use(helmet(),cookieParser(),express.json({limit:'32kb'}))
   app.use('/api',api)
   api.get('/health',async(_req,res)=>{
@@ -178,7 +180,13 @@ export function server(store:Store) {
     res.json(sessionInfo(res))
   })
 
-  api.get('/events',protect(),stream.subscribe)
+  api.get('/events',protect(),(req,res)=>{
+    if (stream) return stream.subscribe(req,res)
+    // On serverless hosts (e.g., Vercel), end cleanly so EventSource backs off to polling.
+    res.set({'Content-Type':'text/event-stream','X-Accel-Buffering':'no'})
+    res.write('retry: 30000\n\n: polling\n\n')
+    res.end()
+  })
   api.get('/shifts',owner,async(_req,res)=>{
     const rows = await store.shifts.find({ownerId:actor(res).id}).sort({startAt:1,_id:1}).toArray()
     res.json(rows.map(row=>listing(store,row,true)))
@@ -271,5 +279,5 @@ export function server(store:Store) {
     }
   }
   app.use(errors)
-  return {app,close:stream.close}
+  return {app,close:stream ? stream.close : async()=>{}}
 }

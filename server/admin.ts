@@ -1,6 +1,6 @@
 import { MongoClient } from 'mongodb'
-import { isLocalDemo, loadEnv, localUri, store } from './db'
-import { seed } from './seed'
+import { isLocalDemo, loadEnv, localUri, store } from './db.js'
+import { seed } from './seed.js'
 
 loadEnv()
 const uri = process.env.MONGODB_URI || localUri

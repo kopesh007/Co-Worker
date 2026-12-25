@@ -6,11 +6,12 @@ import { randomBytes } from 'node:crypto'
 import { MongoClient } from 'mongodb'
 import type { Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import type { Shift, ShiftInput, Point, Booking } from '../shared/model'
-import { digest, id, launchReplica, prepare, store, type Store } from './db'
-import { seed } from './seed'
-import { server } from './http'
-import { reconcileSettled } from './bookings'
+import type { Shift, ShiftInput, Point, Booking } from '../shared/model.js'
+import { digest, id, prepare, store, type Store } from './db.js'
+import { launchReplica } from './local-replica.js'
+import { seed } from './seed.js'
+import { server } from './http.js'
+import { reconcileSettled } from './bookings.js'
 
 const now = '2026-12-25T08:00:00+05:30'
 const date = '2026-12-25'
@@ -26,7 +27,7 @@ let child:ChildProcess
 let uri:string
 
 async function launchApi() {
-  child = fork('api/index.ts',[],{
+  child = fork('server/index.ts',[],{
     execArgv:['--import','tsx'],env:{
       ...process.env,MONGODB_URI:uri,NODE_ENV:'test',DEMO_MODE:'true',DEMO_TIME:now,API_PORT:'0'
     }

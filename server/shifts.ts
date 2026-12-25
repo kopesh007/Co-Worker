@@ -1,6 +1,6 @@
 import { type ClientSession, type Document } from 'mongodb'
-import { calculate, type ShiftInput, type Shift, type Search, type Role } from '../shared/model'
-import { type Store, type Post, Problem, required, geo, digest, id, duplicate } from './db'
+import { calculate, type ShiftInput, type Shift, type Search, type Role } from '../shared/model.js'
+import { type Store, type Post, Problem, required, geo, digest, id, duplicate } from './db.js'
 
 // Unapproved requests stop blocking other work at the scheduled start.
 export function scheduleFilter(workerId:string,now:Date) {
